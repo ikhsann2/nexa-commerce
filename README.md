@@ -22,6 +22,10 @@ Itulah yang ingin dibangun NEXA COMMERCE: asisten AI yang **menyelesaikan pesana
 
 ## Coba sendiri
 
+**Windows:** pasang [Node.js](https://nodejs.org) versi LTS, unduh proyek ini, lalu klik dua kali `jalankan.bat`. Paket dipasang otomatis dan browser terbuka sendiri.
+
+**Lewat terminal:**
+
 ```bash
 git clone https://github.com/ikhsann2/nexa-commerce
 cd nexa-commerce/apps/web

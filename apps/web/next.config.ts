@@ -10,6 +10,7 @@ const securityHeaders = [
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  agentRules: false,
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
 };
 

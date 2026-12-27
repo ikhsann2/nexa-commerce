@@ -4,7 +4,7 @@ Website publik dan dashboard NEXA COMMERCE. Saat ini berjalan dalam **mode demo*
 
 ## Menjalankan
 
-Perlu Node.js 22 atau lebih baru.
+Perlu Node.js 20.9 atau lebih baru. Di Windows, klik dua kali `jalankan.bat` di folder utama, atau jalankan perintah berikut:
 
 ```bash
 npm install
