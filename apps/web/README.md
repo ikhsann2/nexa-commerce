@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Buka <http://localhost:3000>, pilih **Coba demo**, atau masuk lewat **Buka toko contoh**.
+Buka <http://localhost:4100>, pilih **Coba demo**, atau masuk lewat **Buka toko contoh**.
 
 ## Perintah
 

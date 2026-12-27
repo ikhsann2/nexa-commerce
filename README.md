@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Buka <http://localhost:3000>, pilih **Coba demo**, lalu buka Inbox dan balas chat sebagai pelanggan. Lihat pesanan, stok, dan pendapatannya ikut berubah. [Panduan lengkap](apps/web/README.md)
+Buka <http://localhost:4100>, pilih **Coba demo**, lalu buka Inbox dan balas chat sebagai pelanggan. Lihat pesanan, stok, dan pendapatannya ikut berubah. [Panduan lengkap](apps/web/README.md)
 
 ## Masalah yang diselesaikan
 

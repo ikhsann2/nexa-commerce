@@ -3,7 +3,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { createServer } from "node:net";
+import { connect, createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,16 +34,27 @@ if (!existsSync(marker) || readFileSync(marker, "utf8") !== lock) {
   writeFileSync(marker, lock);
 }
 
-const isFree = (port) =>
+const FIRST_PORT = 4100;
+const LAST_PORT = 4119;
+
+// Di Windows, port bisa tampak kosong di satu alamat padahal dipakai di alamat lain. Karena itu keduanya diperiksa.
+const answers = (port, host) =>
+  new Promise((resolve) => {
+    const socket = connect({ port, host, timeout: 400 });
+    const finish = (used) => { socket.destroy(); resolve(used); };
+    socket.once("connect", () => finish(true)).once("error", () => finish(false)).once("timeout", () => finish(false));
+  });
+const canListen = (port) =>
   new Promise((resolve) => {
     const probe = createServer();
     probe.once("error", () => resolve(false));
     probe.listen(port, "localhost", () => probe.close(() => resolve(true)));
   });
+const isFree = async (port) => !(await answers(port, "127.0.0.1")) && !(await answers(port, "::1")) && (await canListen(port));
 
-let port = 3000;
-while (port < 3020 && !(await isFree(port))) port += 1;
-if (port === 3020) stop("Port 3000 sampai 3019 sedang dipakai.", "Tutup program web lain, lalu coba lagi.");
+let port = FIRST_PORT;
+while (port <= LAST_PORT && !(await isFree(port))) port += 1;
+if (port > LAST_PORT) stop(`Port ${FIRST_PORT} sampai ${LAST_PORT} sedang dipakai.`, "Tutup program web lain, lalu coba lagi.");
 
 const url = `http://localhost:${port}`;
 say();

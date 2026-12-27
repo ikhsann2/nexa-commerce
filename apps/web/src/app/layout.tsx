@@ -5,7 +5,7 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:4100"),
   title: { default: "Nexa Commerce: dari chat pertama sampai pesanan selesai", template: "%s | Nexa Commerce" },
   description: "Asisten penjualan AI untuk toko online. Menjawab chat dengan harga dan stok yang benar, membuat pesanan, dan memastikan pembayaran sudah masuk.",
   applicationName: "Nexa Commerce",
