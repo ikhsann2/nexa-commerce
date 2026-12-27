@@ -2,21 +2,40 @@
 
 **From First Conversation to Completed Order — Automatically.**
 
-![Status](https://img.shields.io/badge/status-Phase%201%3A%20PRD-2563EB)
-![Kode](https://img.shields.io/badge/kode-belum%20dimulai-F59E0B)
+![Status](https://img.shields.io/badge/status-Frontend%20demo-2563EB)
+![Data](https://img.shields.io/badge/data-contoh-F59E0B)
 ![Bahasa](https://img.shields.io/badge/dokumen-Bahasa%20Indonesia-101828)
 
 Bayangkan toko yang tetap melayani pembeli jam 11 malam. Pembeli bertanya di WhatsApp, langsung dijawab dengan harga dan stok yang benar, memesan, membayar, lalu besok paginya gudang tinggal mengemas.
 
 Itulah yang ingin dibangun NEXA COMMERCE: asisten AI yang **menyelesaikan pesanan**, bukan sekadar membalas chat.
 
-> **Status saat ini:** repo ini berisi PRD dan rekomendasi arsitektur. Aplikasinya belum dibuat, dan belum ada integrasi yang aktif.
+> **Status saat ini:** tampilan lengkap sudah bisa dicoba dengan data contoh. Backend, AI sungguhan, WhatsApp, dan Midtrans belum terhubung.
+
+![Beranda Nexa Commerce](docs/images/beranda.jpg)
+
+| Ringkasan toko | Inbox dengan AI |
+|---|---|
+| ![Dashboard](docs/images/dashboard.jpg) | ![Inbox](docs/images/inbox.jpg) |
+
+<p align="center"><img src="docs/images/ponsel.jpg" alt="Tampilan ponsel: ringkasan, inbox, pesanan, dan stok" width="820"></p>
+
+## Coba sendiri
+
+```bash
+git clone https://github.com/ikhsann2/nexa-commerce
+cd nexa-commerce/apps/web
+npm install
+npm run dev
+```
+
+Buka <http://localhost:3000>, pilih **Coba demo**, lalu buka Inbox dan balas chat sebagai pelanggan. Lihat pesanan, stok, dan pendapatannya ikut berubah. [Panduan lengkap](apps/web/README.md)
 
 ## Masalah yang diselesaikan
 
 Banyak toko online mencatat pesanan dari chat dengan tangan. Akibatnya balasan lambat, stok salah, pesanan terlewat, dan bukti transfer palsu bisa lolos.
 
-## Cara kerjanya nanti
+## Cara kerjanya
 
 ```mermaid
 flowchart LR
@@ -37,17 +56,17 @@ flowchart LR
 - **Manusia tetap memegang kendali.** Petugas bisa mengambil alih chat kapan saja, dan refund wajib disetujui.
 - **Semua tindakan AI tercatat.** Pemilik toko bisa melihat apa yang dilakukan AI dan alasannya.
 
-## Teknologi yang direncanakan
+## Teknologi
 
-| Bagian | Teknologi | Kegunaannya |
-|---|---|---|
-| Tampilan | Next.js, React, TypeScript, Tailwind CSS, shadcn/ui | Website dan dashboard, nyaman di ponsel |
-| Backend | Python, FastAPI, SQLAlchemy | Aturan bisnis dan API |
-| Data | PostgreSQL, Redis | Penyimpanan aman dan pembaruan real-time |
-| AI | LLM dengan tool calling, LangGraph | Memahami chat dan memanggil fungsi yang diizinkan |
-| Integrasi | WhatsApp Cloud API, Midtrans | Chat dan pembayaran lewat jalur resmi |
-| Pengujian | Vitest, Playwright, Pytest | Memastikan fitur benar-benar bekerja |
-| Infrastruktur | Docker, GitHub Actions | Menjalankan dan merilis aplikasi |
+| Bagian | Teknologi | Kegunaannya | Status |
+|---|---|---|---|
+| Tampilan | Next.js, React, TypeScript, Tailwind CSS, Radix UI, Recharts | Website dan dashboard, nyaman di ponsel | Jadi |
+| Backend | Python, FastAPI, SQLAlchemy | Aturan bisnis dan API | Direncanakan |
+| Data | PostgreSQL, Redis | Penyimpanan aman dan pembaruan real-time | Direncanakan |
+| AI | LLM dengan tool calling, LangGraph | Memahami chat dan memanggil fungsi yang diizinkan | Direncanakan |
+| Integrasi | WhatsApp Cloud API, Midtrans | Chat dan pembayaran lewat jalur resmi | Direncanakan |
+| Pengujian | Vitest, Playwright, Pytest | Memastikan fitur benar-benar bekerja | Vitest dan Playwright berjalan |
+| Infrastruktur | Docker, GitHub Actions | Menguji dan merilis aplikasi | GitHub Actions terpasang |
 
 ## Algoritma dan metode
 
@@ -60,7 +79,7 @@ flowchart LR
 | Verifikasi signature SHA-512 | Menolak pemberitahuan pembayaran palsu |
 | Pencarian trigram | Produk tetap ketemu walau salah ketik |
 | Row-Level Security | Data satu toko tidak terlihat toko lain |
-| RFM (Versi 1.0) | Mengenali pelanggan setia dan yang mulai pergi |
+| RFM | Mengenali pelanggan setia dan yang mulai pergi |
 
 ## Dokumen
 
@@ -69,14 +88,15 @@ flowchart LR
 | [Analisis konsep dan risiko](docs/00-analisis-konsep-dan-risiko.md) | Temuan penting, 15 risiko, cakupan MVP, dan keputusan yang dibutuhkan |
 | [PRD lengkap](docs/01-prd.md) | Persona, user journey, daftar fitur, kriteria uji, dan roadmap |
 | [Rekomendasi arsitektur](docs/02-rekomendasi-arsitektur.md) | Diagram sistem, evaluasi teknologi, desain AI, dan keamanan |
+| [Design system](docs/03-design-system.md) | Gagasan visual, warna, tipografi, dan komponen |
 
 ## Perjalanan proyek
 
-- [x] Phase 1: PRD dan rekomendasi arsitektur (menunggu persetujuan)
+- [x] Phase 1: PRD dan rekomendasi arsitektur 
 - [ ] Phase 2: Spesifikasi teknis
 - [ ] Phase 3: Database dan API
-- [ ] Phase 4: UI/UX dan design system
-- [ ] Phase 5: Frontend
+- [x] Phase 4: UI/UX dan design system
+- [x] Phase 5: Frontend dengan data contoh
 - [ ] Phase 6: Backend
 - [ ] Phase 7: AI Agent
 - [ ] Phase 8: Integrasi dan otomatisasi

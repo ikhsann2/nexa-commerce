@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/*
+ * Token desain NEXA. Penjelasan pemakaian: docs/03-design-system.md
+ * Warna dasar berasal dari brief; varian -ink dan -soft ditambahkan agar teks lolos kontras AA.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-navy: #101828;
+  --color-navy-soft: #1d2939;
+  --color-navy-line: #344054;
+  --color-ink: #172033;
+  --color-body: #475467;
+  --color-muted: #5d6b82;
+  --color-line: #e4e9f0;
+  --color-line-strong: #cbd4e1;
+  --color-control: #8793a8;
+  --color-canvas: #f8fafc;
+  --color-sunken: #eff3f8;
+
+  --color-brand: #2563eb;
+  --color-brand-strong: #1d4ed8;
+  --color-brand-light: #60a5fa;
+  --color-brand-soft: #eaf1fe;
+
+  --color-success: #16a34a;
+  --color-success-ink: #166534;
+  --color-success-soft: #e8f7ed;
+  --color-warning: #f59e0b;
+  --color-warning-ink: #8a4b08;
+  --color-warning-soft: #fef5e0;
+  --color-danger: #dc2626;
+  --color-danger-ink: #b42318;
+  --color-danger-soft: #fdecec;
+
+  --color-chart-1: #2563eb;
+  --color-chart-2: #d97706;
+  --color-chart-3: #0d9488;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.125rem;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 4rem;
+
+  /* Radius hanya untuk benda yang bisa disentuh atau melayang. Bagian halaman memakai garis lurus. */
+  --radius-control: 0.375rem;
+  --radius-panel: 0.625rem;
+
+  --shadow-float: 0 12px 32px -8px rgb(16 24 40 / 0.22), 0 0 0 1px rgb(16 24 40 / 0.07);
+
+  --animate-pop: pop 140ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  --animate-sheet: sheet 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  --animate-rise: rise 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  --animate-fade: fade 140ms ease-out;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.98); }
+  }
+  @keyframes sheet {
+    from { transform: translateX(2rem); opacity: 0; }
+  }
+  @keyframes rise {
+    from { transform: translateY(1.5rem); opacity: 0; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+  @keyframes shimmer {
+    50% { opacity: 0.5; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled), [role="button"], label[for], select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #bfd7fe;
+  }
+  /* iOS memperbesar halaman bila teks input di bawah 16px. */
+  @media (max-width: 767px) {
+    input, select, textarea {
+      font-size: 1rem !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

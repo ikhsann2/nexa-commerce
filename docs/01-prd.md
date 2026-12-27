@@ -5,9 +5,9 @@
 | Produk | NEXA COMMERCE |
 | Kategori | Autonomous Sales & Customer Operations Agent |
 | Tagline | From First Conversation to Completed Order — Automatically. |
-| Versi dokumen | 0.1 (menunggu persetujuan) |
+| Versi dokumen | 1.0 (disetujui sebagai acuan pengembangan) |
 | Tanggal | 27 Desember 2026 |
-| Dokumen terkait | [Analisis dan risiko](00-analisis-konsep-dan-risiko.md) · [Rekomendasi arsitektur](02-rekomendasi-arsitektur.md) |
+| Dokumen terkait | [Analisis dan risiko](00-analisis-konsep-dan-risiko.md) · [Rekomendasi arsitektur](02-rekomendasi-arsitektur.md) · [Design system](03-design-system.md) |
 
 Penanda **[FAKTA]**, **[ASUMSI]**, **[HIPOTESIS]**, dan **[KEPUTUSAN]** dijelaskan di dokumen analisis.
 
